@@ -1,11 +1,25 @@
-<div align="center">
+# Forma — Personal Fitness, Nutrition & Weight-Loss PWA
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+A zero-cost, offline-first Progressive Web App built with React, TypeScript, Vite, and IndexedDB. All personal data, meals, workouts, measurements, and compressed progress photos stay privately on your device.
 
-  <h1>Built with AI Studio</h2>
+## Features
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+- **100% Local & Offline-First**: Uses IndexedDB for persistent storage and a Workbox Service Worker so the app runs offline after its first load.
+- **Nutrition & Open Food Facts**: Search packaged foods or look up barcodes via the free Open Food Facts API, browse the offline whole-food reference library, attach compressed meal photos, and edit every calorie/macro value before saving.
+- **Interactive Workout Mode**: 7-day resistance + cardio split tailored to dumbbells (2–20 kg), kettlebells (10/15 kg), barbell, EZ bar, benches, stability ball, wall bars, pull-up bar, stationary bike, and treadmill—with consistent female anatomical illustrations, progressive overload cues, and a pause/resume rest timer.
+- **Hydration, Steps, Weigh-ins, Measurements & Progress Photos**: All sections share live data with automatic JSON backup export/import.
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
+## Free GitHub Pages Deployment
 
-</div>
+1. **Export / Download Source**: Download the project ZIP or push this repository to a free GitHub account (e.g. `https://github.com/<username>/forma-fitness`).
+2. **Build Locally or via GitHub Actions**:
+   - **Option A — Automated GitHub Actions (Recommended)**:
+     Uses `.github/workflows/deploy.yml` with Bun and `bun.lock`. In your GitHub repository go to **Settings → Pages → Build and deployment → Source: GitHub Actions**. Every push to `main` installs dependencies with `bun install --frozen-lockfile`, builds `dist/`, and publishes to `https://<username>.github.io/<repo>/` for free.
+   - **Option B — Manual `gh-pages` branch**:
+     ```bash
+     bun install --frozen-lockfile
+     bun run build
+     # Push the dist/ folder to your gh-pages branch
+     ```
+3. **Install on iPhone**:
+   Open your GitHub Pages URL in **Safari on iPhone**, tap **Share**, and tap **Add to Home Screen**. Because `vite.config.ts` uses `base: './'`, relative icons, and `vite-plugin-pwa`, it works seamlessly on GitHub Pages subdirectories and offline!
